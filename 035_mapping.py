@@ -19,9 +19,9 @@ words = ['I', 'need', 'another', 'five', 'years']
 first_letters = [] # This is our accumulator again
 
 for word in words: # We go through each word
-  first_letter = word[0] # Get the first letter
+  #first_letter = word[0] # Get the first letter
   # And append it to our accumulator list:
-  first_letters.append(first_letter)
+  first_letters.append(word[0]) #Less code
 
 print(words)
 print(first_letters)
@@ -35,7 +35,10 @@ print("Function: add_one_hundred_to_numbers")
 
 # Return a new list of each number with 100 added
 def add_one_hundred_to_numbers(numbers):
-  pass
+  new_list = []
+  for number in numbers:
+    new_list.append(number+100)
+  return new_list
 
 check_that_these_are_equal(
   add_one_hundred_to_numbers([1, 2, 3, 4]), [101, 102, 103, 104])

@@ -92,9 +92,15 @@ add_one(add_one(add_one(add_one(add_one(add_one(1))))))
 # @TASK: Play around with building complex expressions in the space below.
 
 # EXPRESSIONS PLAYGROUND BEGINS
+shoppingList = ["Bread", "Eggs", "Beef", "Cheese"]
+def checkItem(itmName):
+  return itmName in shoppingList
 
+## Test by typing in the terminal:
+## python -i 017_expressions.py
+## checkItem("Eggs") (Should be TRUE)
 
-
+## 
 # EXPRESSIONS PLAYGROUND ENDS
 
 # When you're done, move on to 018_statements.py

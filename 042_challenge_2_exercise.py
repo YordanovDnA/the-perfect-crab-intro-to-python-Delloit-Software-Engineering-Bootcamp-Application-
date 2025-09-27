@@ -40,11 +40,15 @@ def play_game():
     # We then need to convert it to a number using `int`
     row = int(input("Enter a row: "))
     column = int(input("Enter a column: "))
-    board = make_move(board, row, column, player)
-    if player == "X":
-      player = "O"
+    valid_move = validate_move(board, row, column)
+    if valid_move:
+      board = make_move(board, row, column, player)
+      if player == "X":
+        player = "O"
+      else:
+        player = "X"
     else:
-      player = "X"
+      print ("YOU CAN NOT MAKE THIS MOVE!")
   print(print_board(board))
   print("Game over!")
 
@@ -59,6 +63,11 @@ def make_move(board, row, column, player):
   board[row][column] = player
   return board
 
+def validate_move(board, row, column):
+  if board[row][column] != ".":
+    return False
+  else:
+    return True
 
 # This function will extract three cells from the board
 def get_cells(board, coord_1, coord_2, coord_3):
@@ -98,6 +107,10 @@ groups_to_check = [
 
 def is_game_over(board):
   # We go through our groups
+  #Check if all moves have been played and board is full.
+  if check_if_board_full(board):
+    #Return "True" to terminate the game.
+    return True
   for group in groups_to_check:
     # If any of them are empty, they're clearly not a winning row, so we skip
     # them.
@@ -105,8 +118,17 @@ def is_game_over(board):
       if are_all_cells_the_same(board, group[0], group[1], group[2]):
         return True # We found a winning row!
         # Note that return also stops the function
-  return False # If we get here, we didn't find a winning row
+  return False # If we get here, we didn't find a winning row and there are moves to play.
 
+def check_if_board_full(board):
+  simplify_board = []
+  for group in board:
+    for item in group:
+      simplify_board.append(item)
+  if "." in simplify_board:
+    return False
+  else:
+    return True
 # And test it out:
 
 print("Game time!")

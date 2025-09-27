@@ -6,10 +6,10 @@ from lib.helpers import check_that_these_are_equal
 
 # Note that the exercise will be (a little) less challenging than the example.
 
-# Write a function that takes a list of words and returns a report of all the
-# words that are longer than 10 characters but don't contain a hyphen. If those
+# Write a function that takes a list of words ["word1", "word2",...] and returns a report of all the
+# words that are longer than 10 (len(word) > 10) characters but don't contain a hyphen (- not in)(filter function). If those
 # words are longer than 15 characters, then they should be shortened to 15
-# characters and have an ellipsis (...) added to the end.
+# characters and have an ellipsis (...) added to the end (mapping function).
 
 # For example, if the input is:
 # [
@@ -28,7 +28,21 @@ print("")
 print("Function: report_long_words")
 
 def report_long_words(words):
-  pass
+  long_words = ""
+  for word in words:
+    if len(word) > 10 and "-" not in word and len(word) < 15:
+      long_words = word
+    elif len(word) > 15 and "-" not in word :
+      shortened_word = ""
+      i = 0
+      while i < 15:
+        shortened_word = shortened_word + word[i]
+        i += 1
+      long_words = long_words + ", " + shortened_word + "..."
+        
+  return f"These words are quite long: {long_words}"
+
+
 
 check_that_these_are_equal(
   report_long_words([
